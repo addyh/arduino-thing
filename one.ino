@@ -72,6 +72,20 @@ void setSpeed(int speed, int en)
 	analogWrite(en, speed);
 }
 
+long readUltrasonicDistance(int triggerPin, int echoPin)
+{
+	pinMode(triggerPin, OUTPUT); // Clear the trigger
+	digitalWrite(triggerPin, LOW);
+	delayMicroseconds(2);
+	// Sets the trigger pin to HIGH state for 10 microseconds
+	digitalWrite(triggerPin, HIGH);
+	delayMicroseconds(10);
+	digitalWrite(triggerPin, LOW);
+	pinMode(echoPin, INPUT);
+	// Reads the echo pin, and returns the sound wave travel time in microseconds
+	return pulseIn(echoPin, HIGH);
+}
+
 /**
 * In this `loop()` function, the motors are engaged to follow
 * the same repeating pattern (with a 2s delay in between):
@@ -91,9 +105,14 @@ void loop()
 {
 	setSpeed(127, H_BRIDGE_ENA);
 	setSpeed(127, H_BRIDGE_ENB);
-	forward(H_BRIDGE_IN1, H_BRIDGE_IN2);
-	forward(H_BRIDGE_IN3, H_BRIDGE_IN4);
 
-	delay(2000); // Wait for 2 seconds
+	if (0.01723 * readUltrasonicDistance(12, 6) < 15) {
+		stop(H_BRIDGE_IN1, H_BRIDGE_IN2);
+		stop(H_BRIDGE_IN3, H_BRIDGE_IN4);
+	} else {
+		forward(H_BRIDGE_IN1, H_BRIDGE_IN2);
+		forward(H_BRIDGE_IN3, H_BRIDGE_IN4);
+	}
+	delay(10); // Delay a little bit to improve simulation performance
 
 }
