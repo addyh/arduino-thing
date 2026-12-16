@@ -67,6 +67,18 @@ void stop(int in1, int in2)
 	digitalWrite(in2, LOW);
 }
 
+void left(int in1, int in2, int in3, int in4)
+{
+	forward(in1, in2);
+	backward(in3, in4);
+}
+
+void right(int in1, int in2, int in3, int in4)
+{
+	backward(in1, in2);
+	forward(in3, in4);
+}
+
 void setSpeed(int speed, int en)
 {
 	analogWrite(en, speed);
@@ -87,15 +99,6 @@ long readUltrasonicDistance(int triggerPin, int echoPin)
 }
 
 /**
-* In this `loop()` function, the motors are engaged to follow
-* the same repeating pattern (with a 2s delay in between):
-*
-* 1. Move the first motor forward at full speed while the second motor is stopped
-* 2. Stop the first motor and move the second motor forward at full speed
-* 3. Stop all the motors
-* 4. Make both the motors spin half speed in the opposite direction (backward)
-* 5. Stop all the motors
-*
 * We defined functions for moving the motors forward, backward,
 * and stopping them to ease the readability of the code and
 * make it easier to maintain. The functions are defined above
@@ -107,8 +110,7 @@ void loop()
 	setSpeed(127, H_BRIDGE_ENB);
 
 	if (0.01723 * readUltrasonicDistance(12, 6) < 15) {
-		stop(H_BRIDGE_IN1, H_BRIDGE_IN2);
-		stop(H_BRIDGE_IN3, H_BRIDGE_IN4);
+		left(H_BRIDGE_IN1, H_BRIDGE_IN2, H_BRIDGE_IN3, H_BRIDGE_IN4);
 	} else {
 		forward(H_BRIDGE_IN1, H_BRIDGE_IN2);
 		forward(H_BRIDGE_IN3, H_BRIDGE_IN4);
