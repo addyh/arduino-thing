@@ -12,6 +12,8 @@ void setup()
 {
 	Serial.begin(9600); // Start the Serial Monitor at 9600 baud
 
+	randomSeed(analogRead(0)); // Seed the random number generator
+
 	// In the setup function, we need to tell the Arduino
 	// which pins are used for input and output. We do this
 	// using the 'pinMode()' function. The 'H_BRIDGE_IN1' and
@@ -133,7 +135,12 @@ void loop()
 	setSpeed(127, H_BRIDGE_ENB);
 
 	if (0.01723 * readUltrasonicDistance(12, 6) < 15) {
-		carLeft();
+		long randomNumber = random(0, 10);
+		if (randomNumber < 5) {
+			carLeft();
+		} else {
+			carRight();
+		}
 	} else {
 		carForward();
 	}
