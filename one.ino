@@ -8,6 +8,9 @@ const int H_BRIDGE_IN3 = 4;
 const int H_BRIDGE_IN4 = 5;
 const int H_BRIDGE_ENB = 10; // Speed control pin
 
+// How many milliseconds the car should turn for
+const int TURN_TIME_MS = 1000;
+
 long randomNumber;
 
 void setup()
@@ -140,8 +143,10 @@ void loop()
 		randomNumber = random(0, 10);
 		if (randomNumber < 5) {
 			carLeft();
+			delay(TURN_TIME_MS);
 		} else {
 			carRight();
+			delay(TURN_TIME_MS);
 		}
 	} else {
 		carForward();
