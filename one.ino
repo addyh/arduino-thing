@@ -8,6 +8,8 @@ const int H_BRIDGE_IN3 = 4;
 const int H_BRIDGE_IN4 = 5;
 const int H_BRIDGE_ENB = 10; // Speed control pin
 
+long randomNumber;
+
 void setup()
 {
 	Serial.begin(9600); // Start the Serial Monitor at 9600 baud
@@ -135,7 +137,7 @@ void loop()
 	setSpeed(127, H_BRIDGE_ENB);
 
 	if (0.01723 * readUltrasonicDistance(12, 6) < 15) {
-		long randomNumber = random(0, 10);
+		randomNumber = random(0, 10);
 		if (randomNumber < 5) {
 			carLeft();
 		} else {
