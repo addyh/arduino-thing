@@ -1,4 +1,7 @@
-int i = 0;
+const int H_BRIDGE_IN1 = 2;
+const int H_BRIDGE_IN2 = 3;
+const int H_BRIDGE_IN3 = 4;
+const int H_BRIDGE_IN4 = 5;
 
 long readUltrasonicDistance(int triggerPin, int echoPin)
 {
@@ -16,24 +19,24 @@ long readUltrasonicDistance(int triggerPin, int echoPin)
 
 void setup()
 {
-	pinMode(2, OUTPUT);
-	pinMode(3, OUTPUT);
-	pinMode(4, OUTPUT);
-	pinMode(5, OUTPUT);
+	pinMode(H_BRIDGE_IN1, OUTPUT);
+	pinMode(H_BRIDGE_IN2, OUTPUT);
+	pinMode(H_BRIDGE_IN3, OUTPUT);
+	pinMode(H_BRIDGE_IN4, OUTPUT);
 }
 
 void loop()
 {
 	if (0.01723 * readUltrasonicDistance(12, 6) < 15) {
-		digitalWrite(2, LOW);
-		digitalWrite(3, LOW);
-		digitalWrite(4, LOW);
-		digitalWrite(5, LOW);
+		digitalWrite(H_BRIDGE_IN1, LOW);
+		digitalWrite(H_BRIDGE_IN2, LOW);
+		digitalWrite(H_BRIDGE_IN3, LOW);
+		digitalWrite(H_BRIDGE_IN4, LOW);
 	} else {
-		digitalWrite(2, HIGH);
-		digitalWrite(3, HIGH);
-		digitalWrite(4, HIGH);
-		digitalWrite(5, HIGH);
+		digitalWrite(H_BRIDGE_IN1, HIGH);
+		digitalWrite(H_BRIDGE_IN2, HIGH);
+		digitalWrite(H_BRIDGE_IN3, HIGH);
+		digitalWrite(H_BRIDGE_IN4, HIGH);
 	}
 	delay(10); // Delay a little bit to improve simulation performance
 }
