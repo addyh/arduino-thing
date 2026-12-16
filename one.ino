@@ -47,6 +47,11 @@ void forward(int in1, int in2)
 	digitalWrite(in2, LOW);
 }
 
+void carForward() {
+	forward(H_BRIDGE_IN1, H_BRIDGE_IN2);
+	forward(H_BRIDGE_IN3, H_BRIDGE_IN4);
+}
+
 /**
 * This function will set a motor to move backward.
 *
@@ -61,10 +66,20 @@ void backward(int in1, int in2)
 	digitalWrite(in2, HIGH);
 }
 
+void carBackward() {
+	backward(H_BRIDGE_IN1, H_BRIDGE_IN2);
+	backward(H_BRIDGE_IN3, H_BRIDGE_IN4);
+}
+
 void stop(int in1, int in2)
 {
 	digitalWrite(in1, LOW);
 	digitalWrite(in2, LOW);
+}
+
+void carStop() {
+	stop(H_BRIDGE_IN1, H_BRIDGE_IN2);
+	stop(H_BRIDGE_IN3, H_BRIDGE_IN4);
 }
 
 void left(int in1, int in2, int in3, int in4)
@@ -73,10 +88,18 @@ void left(int in1, int in2, int in3, int in4)
 	backward(in3, in4);
 }
 
+void carLeft() {
+	left(H_BRIDGE_IN1, H_BRIDGE_IN2, H_BRIDGE_IN3, H_BRIDGE_IN4);
+}
+
 void right(int in1, int in2, int in3, int in4)
 {
 	backward(in1, in2);
 	forward(in3, in4);
+}
+
+void carRight() {
+	right(H_BRIDGE_IN1, H_BRIDGE_IN2, H_BRIDGE_IN3, H_BRIDGE_IN4);
 }
 
 void setSpeed(int speed, int en)
@@ -110,10 +133,9 @@ void loop()
 	setSpeed(127, H_BRIDGE_ENB);
 
 	if (0.01723 * readUltrasonicDistance(12, 6) < 15) {
-		left(H_BRIDGE_IN1, H_BRIDGE_IN2, H_BRIDGE_IN3, H_BRIDGE_IN4);
+		carLeft();
 	} else {
-		forward(H_BRIDGE_IN1, H_BRIDGE_IN2);
-		forward(H_BRIDGE_IN3, H_BRIDGE_IN4);
+		carForward();
 	}
 	delay(10); // Delay a little bit to improve simulation performance
 
