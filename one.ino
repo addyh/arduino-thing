@@ -1,7 +1,3 @@
-// How many milliseconds the car should turn for
-// (adjust for making turns last longer or shorter)
-const int TURN_TIME_MS = 1000;
-
 // How close to the wall before turning
 // (adjust to start turning when closer or further away from a wall)
 const int WALL_DETECTION_DISTANCE = 15;
@@ -144,18 +140,17 @@ void loop()
 	setSpeed(127, H_BRIDGE_ENA);
 	setSpeed(127, H_BRIDGE_ENB);
 
-	if (0.01723 * readUltrasonicDistance(12, 6) < WALL_DETECTION_DISTANCE) {
-		randomNumber = random(0, 10);
+	randomNumber = random(0, 10);
+
+	while (0.01723 * readUltrasonicDistance(12, 6) < WALL_DETECTION_DISTANCE) {
 		if (randomNumber < 5) {
 			carLeft();
-			delay(TURN_TIME_MS);
 		} else {
 			carRight();
-			delay(TURN_TIME_MS);
 		}
-	} else {
-		carForward();
+		delay(10); // Delay a little bit to improve simulation performance
 	}
-	delay(10); // Delay a little bit to improve simulation performance
 
+	carForward();
+	delay(10); // Delay a little bit to improve simulation performance
 }
