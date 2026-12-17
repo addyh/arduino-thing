@@ -1,3 +1,11 @@
+// How many milliseconds the car should turn for
+// (adjust for making turns last longer or shorter)
+const int TURN_TIME_MS = 1000;
+
+// How close to the wall before turning
+// (adjust to start turning when closer or further away from a wall)
+const int WALL_DETECTION_DISTANCE = 15;
+
 // Control for one motor, has two pins for control and one for speed:
 const int H_BRIDGE_IN1 = 2;
 const int H_BRIDGE_IN2 = 3;
@@ -7,9 +15,6 @@ const int H_BRIDGE_ENA = 9; // Speed control pin
 const int H_BRIDGE_IN3 = 4;
 const int H_BRIDGE_IN4 = 5;
 const int H_BRIDGE_ENB = 10; // Speed control pin
-
-// How many milliseconds the car should turn for
-const int TURN_TIME_MS = 1000;
 
 long randomNumber;
 
@@ -139,7 +144,7 @@ void loop()
 	setSpeed(127, H_BRIDGE_ENA);
 	setSpeed(127, H_BRIDGE_ENB);
 
-	if (0.01723 * readUltrasonicDistance(12, 6) < 15) {
+	if (0.01723 * readUltrasonicDistance(12, 6) < WALL_DETECTION_DISTANCE) {
 		randomNumber = random(0, 10);
 		if (randomNumber < 5) {
 			carLeft();
